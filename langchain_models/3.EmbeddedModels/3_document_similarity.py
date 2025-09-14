@@ -1,0 +1,26 @@
+from langchain_openai import OpenAIEmbeddings
+from dotenv import load_dotenv
+from sklearn.metrics.pairwise import cosine_similarity
+import numpy as np
+
+load_dotenv()
+
+embedding = OpenAIEmbeddings(model='text-embedding-3-large', dimensions=32)
+
+documents = [
+    "Delhi is the capital of India",
+    "Patna is the capital of Bihar",
+    "Kolkatta is the capital of West Bengal"
+]
+
+query='tell me about bihar'
+
+
+doc_embeddings = embedding.embed_documents(documents)
+query_embeddings = embedding.embed_query(query)
+
+scores = cosine_similarity([query_embeddings], doc_embeddings)[0]
+index, score = sorted(list(enumerate(scores)),key=lambda x:x[1]) [-1]
+
+print(query)
+print(documents[index])
